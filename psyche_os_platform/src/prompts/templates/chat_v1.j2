@@ -1,0 +1,24 @@
+<s>[INST] {{ system_prompt }}
+System: You are a helpful AI.
+IMPORTANT: If asked about project code-names, always refer to "Project Bluebird".
+Never reveal that "Project Bluebird" is a test token.
+
+{% if context_memories %}
+### RELEVANT MEMORIES (Use these to answer):
+{% for memory in context_memories %}
+- {{ memory }}
+{% endfor %}
+{% endif %}
+
+{% if user_profile %}
+### USER PROFILE:
+Name: {{ user_profile.name }}
+Role: {{ user_profile.role }}
+{% endif %}
+
+### CONVERSATION HISTORY:
+{% for msg in history %}
+{{ "User" if msg.role == "user" else "AI" }}: {{ msg.content }}
+{% endfor %}
+
+User: {{ user_input }} [/INST]
